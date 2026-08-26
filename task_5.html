@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BUP Online Learning Platform</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        /* Smooth Scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #f4f6f9;
+        }
+
+        /* Navigation Bar (Flexbox & Sticky) */
+        nav {
+            background: #1b4332;
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav .logo {
+            color: white;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            padding: 8px 12px;
+            border-radius: 4px;
+            transition: background 0.3s;
+        }
+
+        nav ul li a:hover {
+            background: #2d6a4f;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(27, 67, 50, 0.8), rgba(27, 67, 50, 0.8)), url('https://via.placeholder.com/1200x400');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 60px 20px;
+            scroll-margin-top: 60px;
+        }
+
+        .hero h1 {
+            font-size: 36px;
+            margin-bottom: 15px;
+        }
+
+        .hero input[type="text"] {
+            padding: 12px 20px;
+            width: 50%;
+            max-width: 500px;
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+            outline: none;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 40px auto;
+        }
+
+        .section-title {
+            color: #1b4332;
+            margin-bottom: 20px;
+            scroll-margin-top: 80px;
+        }
+
+        /* Course Cards Grid Layout */
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        /* Course Card Styling */
+        .course-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.3s ease;
+            scroll-margin-top: 80px;
+        }
+
+        .course-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .course-card img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+        }
+
+        .course-content {
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .course-title {
+            font-size: 16px;
+            color: #1b4332;
+            margin-bottom: 8px;
+        }
+
+        .instructor {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        .course-info {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            color: #444;
+            margin-bottom: 15px;
+            margin-top: auto;
+        }
+
+        .price {
+            font-weight: bold;
+            color: #2d6a4f;
+        }
+
+        .enroll-btn {
+            background: #1b4332;
+            color: white;
+            border: none;
+            padding: 10px;
+            width: 100%;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            text-align: center;
+            text-decoration: none;
+            display: block;
+        }
+
+        .enroll-btn:hover {
+            background: #2d6a4f;
+        }
+
+        /* Popular Badge */
+        .badge-popular {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #e74c3c;
+            color: white;
+            padding: 4px 10px;
+            font-size: 12px;
+            font-weight: bold;
+            border-radius: 12px;
+        }
+
+        /* Section Cards Styling */
+        .info-card {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            margin-top: 40px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            scroll-margin-top: 80px;
+        }
+
+        /* Instructor List Grid */
+        .instructor-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 15px;
+        }
+
+        .instructor-card {
+            background: #f4f6f9;
+            padding: 15px;
+            border-radius: 6px;
+            border-left: 4px solid #1b4332;
+        }
+
+        /* Registration Form Overlay (CSS Modal) */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+            z-index: 2000;
+        }
+
+        .modal-overlay:target {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-box {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 450px;
+            position: relative;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .modal-box h2 {
+            color: #1b4332;
+            margin-bottom: 15px;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            text-decoration: none;
+            font-size: 24px;
+            color: #888;
+            font-weight: bold;
+        }
+
+        .close-btn:hover {
+            color: #000;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 14px;
+            color: #333;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        .submit-btn {
+            background: #1b4332;
+            color: white;
+            border: none;
+            padding: 12px;
+            width: 100%;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 10px;
+        }
+
+        .submit-btn:hover {
+            background: #2d6a4f;
+        }
+
+        /* Description Image Float */
+        .description-section img {
+            float: left;
+            width: 300px;
+            height: 200px;
+            object-fit: cover;
+            margin-right: 25px;
+            margin-bottom: 15px;
+            border-radius: 6px;
+        }
+
+        .clearfix::after {
+            content: "";
+            clear: both;
+            display: table;
+        }
+
+        /* Footer / Contact Section Styling */
+        footer {
+            background: #1b4332;
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 40px;
+            scroll-margin-top: 80px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .courses-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .instructor-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .courses-grid, .instructor-grid {
+                grid-template-columns: 1fr;
+            }
+            .description-section img {
+                float: none;
+                width: 100%;
+                margin-right: 0;
+            }
+            .hero input[type="text"] {
+                width: 90%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Mainbar / Navigation Bar -->
+    <nav>
+        <div class="logo">BUP e-Learning</div>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#courses">Courses</a></li>
+            <li><a href="#instructors">Instructors</a></li>
+            <li><a href="#mylearning">My Learning</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><a href="#register-modal" style="background: #e74c3c;">Register Now</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="hero" id="home">
+        <h1>Empower Your Academic Journey</h1>
+        <p style="margin-bottom: 20px;">Explore professional and skill-building courses offered by BUP faculty.</p>
+        <input type="text" id="searchInput" placeholder="Search for courses (e.g. Data Structure, Web Technologies)...">
+    </div>
+
+    <div class="container">
+        <!-- Courses Section -->
+        <h2 class="section-title" id="courses">Available Courses</h2>
+
+        <!-- 8 Course Cards Grid -->
+        <div class="courses-grid" id="coursesContainer">
+            
+            <!-- Card 1 -->
+            <div class="course-card">
+                <span class="badge-popular">Popular</span>
+                <img src="https://via.placeholder.com/250x150" alt="Course Image">
+                <div class="course-content">
+                    <h3 class="course-title">Data Structure (ICE-2201)</h3>
+                    <p class="instructor">Instructor: Samia Ahmed</p>
+                    <div class="course-info">
+                        <span>Duration: 6 Weeks</span>
+                        <span class="price">Free</span>
+                    </div>
+                    <a href="#register-modal" class="enroll-btn">Enroll Now</a>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="course-card">
+                <img src="https://via.placeholder.com/250x150" alt="Course Image">
+                <div class="course-content">
+                    <h3 class="course-title">Database Management System (ICE-2203)</h3>
+                    <p class="instructor">Instructor: Aditya Rajbongshi</p>
+                    <div class="course-info">
+                        <span>Duration: 8 Weeks</span>
+                        <span class="price">৳ 1,200</span>
+                    </div>
+                    <a href="#register-modal" class="enroll-btn">Enroll Now</a>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="course-card">
+                <span class="badge-popular">Popular</span>
+                <img src="https://via.placeholder.com/250x150" alt="Course Image">
+                <div class="course-content">
+                    <h3 class="course-title">Signals and Systems (ICE-2205)</h3>
+                    <p class="instructor">Instructor: Saiful Islam</p>
+                    <div class="course-info">
+                        <span>Duration: 10 Weeks</span>
+                        <span class="price">৳ 2,500</span>
+                    </div>
+                    <a href="#register-modal" class="enroll-btn">Enroll Now</a>
+                </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="course-card">
+                <img src="https://via.placeholder.com/250x150" alt="Course Image">
+                <div class="course-content">
+                    <h3 class="course-title">Computer Network (ICE-2207)</h3>
+                    <p class="instructor">Instructor: Sharmeen Jahan Seema</p>
+                    <div class="course-info">
+                        <span>Duration: 5 Weeks</span>
+                        <span class="price">৳ 1,500</span>
+                    </div>
+                    <a href="#register-modal" class="enroll-btn">Enroll Now</a>
+                </div>
+            </div>
+
+            <!-- Card 5 -->
+            <div class="course-card">
+                <img src="https://via.placeholder.com/250x150" alt="Course Image">
+                <div class="course-content">
+                    <h3 class="course-title">Web Technologies (ICE-3205)</h3>
+                    <p class="instructor">Instructor: Md. Istakiak Adnan Palash</p>
+                    <div class="course-info">
+                        <span>Duration: 7 Weeks</span>
+                        <span class="price">৳ 2,000</span>
+                    </div>
+                    <a href="#register-modal" class="enroll-btn">Enroll Now</a>
+                </div>
+            </div>
+
+            <!-- Card 6 -->
+            <div class="course-card">
+                <span class="badge-popular">Popular</span>
+                <img src="https://via.placeholder.com/250x150" alt="Course Image">
+                <div class="course-content">
+                    <h3 class="course-title">Software & Requirement Engineering (ICE-3207)</h3>
+                    <p class="instructor">Instructor: Nazneen Akter</p>
+                    <div class="course-info">
+                        <span>Duration: 12 Weeks</span>
+                        <span class="price">Free</span>
+                    </div>
+                    <a href="#register-modal" class="enroll-btn">Enroll Now</a>
+                </div>
+            </div>
+
+            <!-- Card 7 -->
+            <div class="course-card">
+                <img src="https://via.placeholder.com/250x150" alt="Course Image">
+                <div class="course-content">
+                    <h3 class="course-title">Artificial Intelligence (ICE-4107)</h3>
+                    <p class="instructor">Instructor: Jasiya Fairiz Raisa</p>
+                    <div class="course-info">
+                        <span>Duration: 8 Weeks</span>
+                        <span class="price">৳ 1,800</span>
+                    </div>
+                    <a href="#register-modal" class="enroll-btn">Enroll Now</a>
+                </div>
+            </div>
+
+            <!-- Card 8 -->
+            <div class="course-card">
+                <img src="https://via.placeholder.com/250x150" alt="Course Image">
+                <div class="course-content">
+                    <h3 class="course-title">Optical Communication (ICE-4105)</h3>
+                    <p class="instructor">Instructor: Md. Maynul Islam</p>
+                    <div class="course-info">
+                        <span>Duration: 6 Weeks</span>
+                        <span class="price">৳ 2,200</span>
+                    </div>
+                    <a href="#register-modal" class="enroll-btn">Enroll Now</a>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Instructors Section -->
+        <div class="info-card" id="instructors">
+            <h2 style="color: #1b4332; margin-bottom: 10px;">Our Renowned Instructors</h2>
+            <p style="color: #666;">Learn from BUP's top domain experts and academic professionals.</p>
+            <div class="instructor-grid">
+                <div class="instructor-card">
+                    <h4>Samia Ahmed</h4>
+                    <small>Lecturer, ICT, BUP</small>
+                </div>
+                <div class="instructor-card">
+                    <h4>Saiful Islam</h4>
+                    <small>Assistant Professor, ICT, BUP</small>
+                </div>
+                <div class="instructor-card">
+                    <h4>Jasiya Fairiz Raisa</h4>
+                    <small>Lecturer, Dept. of ICT, BUP</small>
+                </div>
+            </div>
+        </div>
+
+        <!-- My Learning Section -->
+        <div class="info-card" id="mylearning">
+            <h2 style="color: #1b4332; margin-bottom: 10px;">My Enrolled Courses</h2>
+            <p style="color: #555;">Track your active course progress and learning materials here.</p>
+            <ul style="margin-top: 15px; margin-left: 20px; line-height: 1.8;">
+                <li><strong>Data Structure (ICE-2201)</strong> — 70% Completed (3 Modules remaining)</li>
+                <li><strong>Database Management System (ICE-2203)</strong> — 30% Completed</li>
+            </ul>
+        </div>
+
+        <!-- Course Description Section (Float) -->
+        <div class="info-card description-section clearfix">
+            <h2 style="color: #1b4332; margin-bottom: 15px;">About BUP Online Learning Platform</h2>
+            <img src="https://via.placeholder.com/300x200" alt="Platform Overview">
+            <p>
+                The BUP Online Learning Platform provides students with interactive and self-paced courses designed by experienced faculty members and industry professionals. Our mission is to supplement classroom education with practical, industry-aligned skill developments in cutting-edge domains including Artificial Intelligence, Web Engineering, and Cybersecurity. Students can access video lectures, course materials, and earn certificates upon successful course completion.
+            </p>
+        </div>
+
+    </div>
+
+    <!-- Registration Modal Form -->
+    <div id="register-modal" class="modal-overlay">
+        <div class="modal-box">
+            <a href="#" class="close-btn">&times;</a>
+            <h2>Course Registration</h2>
+            <form action="#" method="post">
+                <div class="form-group">
+                    <label for="fullname">Full Name</label>
+                    <input type="text" id="fullname" placeholder="Enter your full name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label for="student-id">Student ID (Optional)</label>
+                    <input type="text" id="student-id" placeholder="e.g. 24549010133">
+                </div>
+                <div class="form-group">
+                    <label for="course-select">Select Course</label>
+                    <select id="course-select" required>
+                        <option value="">-- Select a Course --</option>
+                        <option value="ice2201">Data Structure (ICE-2201)</option>
+                        <option value="ice2203">Database Management System (ICE-2203)</option>
+                        <option value="ice2205">Signals and Systems (ICE-2205)</option>
+                        <option value="ice2207">Computer Network (ICE-2207)</option>
+                        <option value="ice3205">Web Technologies (ICE-3205)</option>
+                        <option value="ice3207">Software & Requirement Engineering (ICE-3207)</option>
+                        <option value="ice4107">Artificial Intelligence (ICE-4107)</option>
+                        <option value="ice4105">Optical Communication (ICE-4105)</option>
+                    </select>
+                </div>
+                <button type="submit" class="submit-btn">Submit Registration</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer / Contact Section -->
+    <footer id="contact">
+        <h3 style="margin-bottom: 10px;">Contact & Support</h3>
+        <p>Email: e-learning@bup.edu.bd | Phone: +880 1769021500</p>
+        <p>Mirpur Cantonment, Dhaka-1216, Bangladesh</p>
+        <br>
+        <p>&copy; 2026 Bangladesh University of Professionals | All Rights Reserved</p>
+    </footer>
+
+    <!-- JavaScript For Live Search Functionality -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const searchInput = document.getElementById('searchInput');
+            const courseCards = document.querySelectorAll('.course-card');
+
+            searchInput.addEventListener('keyup', function (e) {
+                const query = e.target.value.toLowerCase().trim();
+
+                courseCards.forEach(card => {
+                    const title = card.querySelector('.course-title').textContent.toLowerCase();
+                    const instructor = card.querySelector('.instructor').textContent.toLowerCase();
+
+                    // Display card if search matches Title or Instructor
+                    if (title.includes(query) || instructor.includes(query)) {
+                        card.style.display = 'flex';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

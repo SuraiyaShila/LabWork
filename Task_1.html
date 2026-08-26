@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Profile Portal</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+        }
+
+        /* Navigation Bar */
+        nav {
+            background: #1e3a5f;
+            padding: 15px 50px;
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+            padding: 8px 15px;
+            border-radius: 5px;
+        }
+
+        nav ul li a:hover {
+            background: #4CAF50;
+        }
+
+        /* Profile Card */
+        .profile-card {
+            width: 80%;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 30px;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            position: relative;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        /* Active Badge */
+        .badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: green;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+        }
+
+        /* Profile Header */
+        .profile-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .profile-header img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 4px solid #1e3a5f;
+        }
+
+        .profile-header h1 {
+            margin-top: 10px;
+        }
+
+        /* Sections */
+        .section {
+            margin-top: 25px;
+            padding: 20px;
+            border: 1px solid #ddd;
+            background: #f9f9f9;
+            border-radius: 8px;
+        }
+
+        .section h2 {
+            color: #1e3a5f;
+            margin-bottom: 15px;
+        }
+
+        /* Academic Information using Grid */
+        .academic-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .academic-item {
+            padding: 15px;
+            background: white;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        /* Skills */
+        .skills span {
+            display: inline-block;
+            background: #1e3a5f;
+            color: white;
+            padding: 8px 15px;
+            margin: 5px;
+            border-radius: 20px;
+        }
+
+        /* Achievements */
+        .achievements li {
+            margin: 10px 0;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 10px 20px;
+            background: #1e3a5f;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #4CAF50;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 600px) {
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .academic-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .profile-card {
+                width: 95%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <nav>
+        <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Profile</a></li>
+            <li><a href="#">Courses</a></li>
+            <li><a href="#">Results</a></li>
+            <li><a href="#">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Student Profile Card -->
+    <div class="profile-card">
+
+        <div class="badge">Active Student</div>
+
+        <!-- Profile Information -->
+        <div class="profile-header">
+            <img src="dp.jpeg" alt="Student Photo">
+            <h1>Suraiya</h1>
+            <p>Information and Communication Technology Student</p>
+        </div>
+
+        <!-- Personal Information -->
+        <div class="section">
+            <h2>Personal Information</h2>
+            <p><strong>Name:</strong> Suraiya Yeasmin</p>
+            <p><strong>Student ID:</strong> 24549010133</p>
+            <p><strong>Email:</strong> suraiya.shila.27@email.com</p>
+            <p><strong>Department:</strong> Information and Communication Technology</p>
+        </div>
+
+        <!-- Academic Information -->
+        <div class="section">
+            <h2>Academic Information</h2>
+
+            <div class="academic-grid">
+                <div class="academic-item">
+                    <strong>University</strong>
+                    <p>Bangladesh University of Professionals</p>
+                </div>
+
+                <div class="academic-item">
+                    <strong>Semester</strong>
+                    <p>6th Semester</p>
+                </div>
+
+                <div class="academic-item">
+                    <strong>CGPA</strong>
+                    <p>3.57</p>
+                </div>
+
+                <div class="academic-item">
+                    <strong>Completed Credits</strong>
+                    <p>93.75</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Skills -->
+        <div class="section">
+            <h2>Skills</h2>
+
+            <div class="skills">
+                <span>HTML</span>
+                <span>CSS</span>
+                <span>Java</span>
+                <span>Python</span>
+                <span>Machine Learning</span>
+            </div>
+        </div>
+
+        <!-- Achievements -->
+        <div class="section">
+            <h2>Achievements</h2>
+
+            <ul class="achievements">
+                
+                <li>Programming Competition Participant</li>
+                
+            </ul>
+
+            <button>View Full Profile</button>
+        </div>
+
+    </div>
+
+</body>
+</html>
